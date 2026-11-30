@@ -136,6 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openMobileDrawer() {
     if (!mobileDrawer) return;
+    mobileDrawer.inert = false;
     mobileDrawer.setAttribute('aria-hidden', 'false');
     mobileToggle?.setAttribute('aria-expanded', 'true');
     requestAnimationFrame(() => mobileDrawer.classList.add('is-open'));
@@ -145,6 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!mobileDrawer) return;
     mobileDrawer.classList.remove('is-open');
     mobileDrawer.setAttribute('aria-hidden', 'true');
+    mobileDrawer.inert = true;
     mobileToggle?.setAttribute('aria-expanded', 'false');
   }
 
@@ -190,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let lastActiveNav = 'hero';
   let lastProgress = -1;
-  U.measureRects();
+  requestAnimationFrame(() => U.measureRects());
 
   U.Scheduler.register('nav-chrome', {
     always: true,

@@ -107,9 +107,9 @@ export function initHero() {
     img.height = 480;
     img.decoding = 'async';
     img.fetchPriority = i === currentIndex ? 'high' : 'low';
-    if (i === currentIndex) {
+    if (i === currentIndex && U.getViewport().vw > 760) {
       U.upgradeDishImage(img, dish.imgLarge);
-    } else {
+    } else if (U.getViewport().vw > 760) {
       img.dataset.largeSrc = dish.imgLarge;
     }
 
@@ -323,6 +323,7 @@ export function initHero() {
       inspectProps.appendChild(img);
     });
 
+    inspectModal.inert = false;
     inspectModal.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(() => {
       inspectModal.classList.add('is-open');
@@ -333,6 +334,7 @@ export function initHero() {
   function closeInspect() {
     inspectModal.classList.remove('is-open');
     inspectModal.setAttribute('aria-hidden', 'true');
+    inspectModal.inert = true;
     if (lastFocusBeforeInspect && typeof lastFocusBeforeInspect.focus === 'function') {
       lastFocusBeforeInspect.focus();
     }

@@ -92,7 +92,7 @@ export function initTableBuilder() {
         <div>
           <div class="builder-row__name-wrap">
             <span class="builder-row__name">${U.escapeHtml(d.name.toUpperCase())}</span>
-            <span class="diet-dot ${d.veg ? 'diet-dot--veg' : 'diet-dot--nonveg'}" aria-label="${d.veg ? 'Vegetarian' : 'Non-vegetarian'}"></span>
+            <span class="diet-dot ${d.veg ? 'diet-dot--veg' : 'diet-dot--nonveg'}" role="img" aria-label="${d.veg ? 'Vegetarian' : 'Non-vegetarian'}"></span>
           </div>
           <p class="builder-row__desc">${U.escapeHtml(d.shortDesc)}</p>
         </div>
@@ -119,10 +119,10 @@ export function initTableBuilder() {
       btn.className = `table-plate${line.id === state.lastDroppedId ? ' is-dropping' : ''}`;
       btn.style.left = `${spot.x}%`;
       btn.style.top = `${spot.y}%`;
-      btn.setAttribute('aria-label', `${line.dish.name} (${line.qty}). Tap to remove one.`);
+      btn.setAttribute('aria-label', `${line.qty > 1 ? `× ${line.qty} ` : ''}${line.dish.name}. Tap to remove one.`);
       btn.innerHTML = `
         <img class="table-plate__img" src="${line.dish.imgSmall}" alt="${U.escapeHtml(line.dish.name)}" width="140" height="140" decoding="async" />
-        ${line.qty > 1 ? `<span class="table-plate__qty">× ${line.qty}</span>` : ''}
+        ${line.qty > 1 ? `<span class="table-plate__qty" aria-hidden="true">× ${line.qty}</span>` : ''}
       `;
       btn.addEventListener('click', () => {
         removeOneDishFromOrder(line.id);

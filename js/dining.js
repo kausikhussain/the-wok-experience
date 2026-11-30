@@ -32,7 +32,6 @@ export function initDining() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `dining-strip${idx === openIndex ? ' is-open' : ''}`;
-    btn.setAttribute('role', 'listitem');
     btn.setAttribute('aria-expanded', idx === openIndex ? 'true' : 'false');
     btn.innerHTML = `
       <img class="dining-strip__img" src="${item.img}" srcset="${item.img.replace('.webp', '-sm.webp')} 480w, ${item.img} 900w" sizes="(max-width: 860px) 94vw, 480px" alt="${U.escapeHtml(item.displayTitle)}" width="800" height="600" loading="lazy" decoding="async" />

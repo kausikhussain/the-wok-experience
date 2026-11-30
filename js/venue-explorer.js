@@ -91,6 +91,7 @@ export function initVenueExplorer(onAfterSelect) {
     lastFocus = document.activeElement;
     hydrate();
     syncSelectionUI(getState().selectedZoneId);
+    venueModal.inert = false;
     venueModal.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(() => {
       venueModal.classList.add('is-open');
@@ -101,6 +102,7 @@ export function initVenueExplorer(onAfterSelect) {
   function closeModal() {
     venueModal.classList.remove('is-open');
     venueModal.setAttribute('aria-hidden', 'true');
+    venueModal.inert = true;
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
 

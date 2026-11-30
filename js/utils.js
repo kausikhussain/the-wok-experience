@@ -80,11 +80,6 @@ export function measureRects() {
 export function trackRect(el) {
   const rec = { el, top: 0, height: 0, width: 0 };
   rectRecords.push(rec);
-  const r = el.getBoundingClientRect();
-  const sy = window.scrollY || window.pageYOffset || 0;
-  rec.top = r.top + sy;
-  rec.height = r.height;
-  rec.width = r.width;
   return rec;
 }
 

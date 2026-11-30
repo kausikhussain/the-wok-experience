@@ -28,28 +28,44 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
 
-  <!-- Single consolidated font request (Anton + Archivo normal & expanded) -->
+  <!-- Single consolidated font request (non-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,100,400..700;0,125,700..900;1,100,400..600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,100,400..700;0,125,700..900;1,100,400..600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,100,400..700;0,125,700..900;1,100,400..600&display=swap" /></noscript>
 
-  <!-- Preload initial Hero LCP dish image -->
-  <link rel="preload" as="image" href="assets/dishes/kungpao-480.webp" />
+  <!-- Preload Hero LCP linen texture and initial plate -->
+  <link rel="preload" as="image" href="assets/img/linen.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/dishes/kungpao-480.webp" fetchpriority="high" />
 
-  <!-- Modular stylesheets -->
+  <!-- Critical above-the-fold stylesheets -->
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/hero.css" />
-  <link rel="stylesheet" href="css/table-builder.css" />
-  <link rel="stylesheet" href="css/kitchen.css" />
-  <link rel="stylesheet" href="css/dining.css" />
-  <link rel="stylesheet" href="css/cocktails.css" />
-  <link rel="stylesheet" href="css/offers.css" />
-  <link rel="stylesheet" href="css/menu-book.css" />
-  <link rel="stylesheet" href="css/fire-steam.css" />
-  <link rel="stylesheet" href="css/bar-nights.css" />
-  <link rel="stylesheet" href="css/booking.css" />
-  <link rel="stylesheet" href="css/footer.css" />
+
+  <!-- Below-the-fold section stylesheets (non-render-blocking) -->
+  <link rel="stylesheet" href="css/table-builder.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/kitchen.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/dining.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/cocktails.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/offers.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/menu-book.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/fire-steam.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/bar-nights.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/booking.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/footer.css" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="css/table-builder.css" />
+    <link rel="stylesheet" href="css/kitchen.css" />
+    <link rel="stylesheet" href="css/dining.css" />
+    <link rel="stylesheet" href="css/cocktails.css" />
+    <link rel="stylesheet" href="css/offers.css" />
+    <link rel="stylesheet" href="css/menu-book.css" />
+    <link rel="stylesheet" href="css/fire-steam.css" />
+    <link rel="stylesheet" href="css/bar-nights.css" />
+    <link rel="stylesheet" href="css/booking.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+  </noscript>
 
   <!-- Structured Data (synced with js/data.js; address & phone marked as pre-launch placeholders) -->
   <script id="restaurant-jsonld" type="application/ld+json">
@@ -142,7 +158,7 @@
   </header>
 
   <!-- Mobile Nav Drawer -->
-  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
     <div class="mobile-drawer__panel">
       <button type="button" class="mobile-drawer__close" id="mobile-drawer-close" aria-label="Close navigation">✕</button>
       <nav class="mobile-drawer__links" aria-label="Mobile navigation">
@@ -185,7 +201,7 @@
             </p>
             <div class="hero__action-row">
               <div class="hero__price-wrap">
-                <span class="diet-dot diet-dot--nonveg" id="hero-diet" aria-label="Non-vegetarian"></span>
+                <span class="diet-dot diet-dot--nonveg" id="hero-diet" role="img" aria-label="Non-vegetarian"></span>
                 <span class="hero__price" id="hero-price">₹895</span>
               </div>
               <button type="button" class="pill-btn pill-btn--white" id="hero-view-btn">
@@ -241,7 +257,7 @@
     </section>
 
     <!-- Dish Spotlight Overlay (Zooms plate + flies loose ingredients + allergens) -->
-    <div class="dish-inspect" id="dish-inspect" role="dialog" aria-modal="true" aria-labelledby="inspect-title" aria-hidden="true">
+    <div class="dish-inspect" id="dish-inspect" role="dialog" aria-modal="true" aria-labelledby="inspect-title" aria-hidden="true" inert>
       <div class="dish-inspect__card">
         <button type="button" class="dish-inspect__close" id="inspect-close" aria-label="Close dish spotlight">✕</button>
         <div class="dish-inspect__plate-stage">
@@ -373,7 +389,7 @@
           <p class="dining-header__sub">A concise kitchen menu: honest plates built around clean ingredients and careful fire.</p>
         </div>
 
-        <div class="dining-strips" id="dining-strips" role="list"></div>
+        <div class="dining-strips" id="dining-strips"></div>
       </div>
     </section>
 
@@ -536,7 +552,7 @@
             <button type="button" class="pill-btn pill-btn--white" style="min-height: 38px; padding: 8px 16px;" data-open-venue>EXPLORE THE VENUE →</button>
           </div>
 
-          <div class="fs-divider" aria-hidden="true">
+          <div class="fs-divider">
             <button
               type="button"
               class="fs-handle"
@@ -739,7 +755,7 @@
   <!-- =====================================================================
        17. 3D VENUE ZONE EXPLORER MODAL (ILLUSTRATIVE FLOORPLAN + 2D FALLBACK)
        ===================================================================== -->
-  <div class="venue-modal" id="venue-modal" role="dialog" aria-modal="true" aria-labelledby="venue-modal-title" aria-hidden="true">
+  <div class="venue-modal" id="venue-modal" role="dialog" aria-modal="true" aria-labelledby="venue-modal-title" aria-hidden="true" inert>
     <div class="venue-modal__card">
       <div class="venue-modal__head">
         <div>

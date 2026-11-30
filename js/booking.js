@@ -174,7 +174,7 @@ export function initBooking() {
       btn.className = `zone-chip${z.id === appState.selectedZoneId ? ' is-selected' : ''}`;
       btn.setAttribute('aria-pressed', z.id === appState.selectedZoneId ? 'true' : 'false');
       btn.innerHTML = `
-        <img src="${z.img}" srcset="${z.img.replace('.webp', '-sm.webp')} 420w, ${z.img} 900w" sizes="(max-width: 960px) 44vw, 180px" alt="${U.escapeHtml(z.name)}" width="240" height="124" loading="lazy" decoding="async" />
+        <img src="${z.img}" srcset="${z.img.replace('.webp', '-sm.webp')} 420w, ${z.img} 900w" sizes="(max-width: 960px) 44vw, 180px" alt="" width="240" height="124" loading="lazy" decoding="async" />
         <span class="zone-chip__name">${U.escapeHtml(z.name)}</span>
       `;
       btn.addEventListener('click', () => {

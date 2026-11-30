@@ -169,7 +169,7 @@
 .booking-mode-note {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--muted);
+  color: #4E4540;
   padding: 8px 14px;
   border-radius: 12px;
   background: rgba(26, 20, 18, 0.05);
@@ -262,7 +262,7 @@
 }
 
 .date-chip.is-selected .date-chip__day {
-  color: var(--yellow);
+  color: var(--white);
 }
 
 .date-chip:disabled {

@@ -118,7 +118,7 @@ export function initMenuBook() {
           ${items.map((item) => `
             <div class="book-item">
               <div class="book-item__top">
-                <span class="diet-dot ${item.veg ? 'diet-dot--veg' : 'diet-dot--nonveg'}" aria-label="${item.veg ? 'Vegetarian' : 'Non-vegetarian'}"></span>
+                <span class="diet-dot ${item.veg ? 'diet-dot--veg' : 'diet-dot--nonveg'}" role="img" aria-label="${item.veg ? 'Vegetarian' : 'Non-vegetarian'}"></span>
                 <span class="book-item__name">${U.escapeHtml(item.name)}</span>
                 <span class="book-item__dots" aria-hidden="true"></span>
                 <span class="book-item__price">${U.formatINR(item.price)}</span>
@@ -215,7 +215,7 @@ export function initMenuBook() {
               ${resolveChapterItems(ch).map((it) => `
                 <li class="accessible-menu-list__row">
                   <div>
-                    <span class="diet-dot ${it.veg ? 'diet-dot--veg' : 'diet-dot--nonveg'}" aria-label="${it.veg ? 'Vegetarian' : 'Non-vegetarian'}"></span>
+                    <span class="diet-dot ${it.veg ? 'diet-dot--veg' : 'diet-dot--nonveg'}" role="img" aria-label="${it.veg ? 'Vegetarian' : 'Non-vegetarian'}"></span>
                     <strong>${U.escapeHtml(it.name)}</strong>
                     <span class="accessible-menu-list__desc">${U.escapeHtml(it.desc)}</span>
                   </div>
