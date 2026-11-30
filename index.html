@@ -3,17 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>The Wok – Chinese Kitchen by the Sea</title>
+  <title>The Wok, Chinese Kitchen by the Sea</title>
   <meta name="description" content="Fire. Flavour. The Sea. The Wok – contemporary Chinese kitchen, hand-folded dim sum, 400°C wok hei plates, and coastal cocktail bar." />
   <meta name="author" content="Sk Kausik Hussain" />
   <meta name="theme-color" content="#B3123C" />
+  <link rel="canonical" href="https://kausikhussain.github.io/the-wok-experience/" />
 
-  <!-- Open Graph & Icons -->
-  <meta property="og:title" content="The Wok – Chinese Kitchen by the Sea" />
+  <!-- Open Graph, Twitter Card & Icons -->
+  <meta property="og:url" content="https://kausikhussain.github.io/the-wok-experience/" />
+  <meta property="og:title" content="The Wok, Chinese Kitchen by the Sea" />
   <meta property="og:description" content="Fire. Flavour. The Sea. Hand-folded dim sum, roaring wok stations, coastal cocktails, and beachfront dining." />
   <meta property="og:type" content="restaurant" />
-  <meta property="og:image" content="assets/dishes/kungpao-1024.webp" />
+  <meta property="og:image" content="https://kausikhussain.github.io/the-wok-experience/assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Wok rotating overhead stoneware dining table featuring Kung Pao Prawns and dim sum." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Wok, Chinese Kitchen by the Sea" />
+  <meta name="twitter:description" content="Fire. Flavour. The Sea. Hand-folded dim sum, roaring wok stations, coastal cocktails, and beachfront dining." />
+  <meta name="twitter:image" content="https://kausikhussain.github.io/the-wok-experience/assets/img/og-image.jpg" />
+  <meta name="twitter:image:alt" content="The Wok rotating overhead stoneware dining table." />
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
 
   <!-- Single consolidated font request (Anton + Archivo normal & expanded) -->
@@ -39,15 +51,22 @@
   <link rel="stylesheet" href="css/booking.css" />
   <link rel="stylesheet" href="css/footer.css" />
 
-  <!-- Structured Data (strictly honest; no invented reviews or ratings) -->
-  <script type="application/ld+json">
+  <!-- Structured Data (synced with js/data.js; address & phone marked as pre-launch placeholders) -->
+  <script id="restaurant-jsonld" type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    "name": "The Wok – Chinese Kitchen by the Sea",
+    "name": "The Wok, Chinese Kitchen by the Sea",
+    "url": "https://kausikhussain.github.io/the-wok-experience/",
+    "image": "https://kausikhussain.github.io/the-wok-experience/assets/img/og-image.jpg",
     "servesCuisine": ["Chinese", "Sichuan", "Cantonese", "Dim Sum"],
     "priceRange": "₹₹–₹₹₹",
     "acceptsReservations": true,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Sample Location · Coastal Shorewalk Promenade (Placeholder — update before launch)"
+    },
+    "telephone": "Placeholder — owner phone required before launch",
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",

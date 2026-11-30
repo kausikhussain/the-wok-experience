@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>404 · Table Not Found | The Wok, Chinese Kitchen by the Sea</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#B3123C" />
+  <link rel="icon" type="image/svg+xml" href="https://kausikhussain.github.io/the-wok-experience/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,100,400..700;0,125,700..900&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background:
+        radial-gradient(circle at 75% 22%, rgba(232, 73, 29, 0.24), transparent 55%),
+        radial-gradient(circle at 20% 85%, rgba(247, 181, 0, 0.14), transparent 50%),
+        linear-gradient(145deg, #3D0717 0%, #640B24 45%, #B3123C 100%);
+      color: #F3E6CF;
+      font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .lost-card {
+      width: min(580px, 100%);
+      border-radius: 32px;
+      padding: clamp(28px, 5vw, 52px);
+      background: rgba(24, 5, 11, 0.56);
+      border: 1.5px solid rgba(247, 181, 0, 0.28);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .lost-emblem {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+    }
+    .lost-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Archivo', sans-serif;
+      font-stretch: 125%;
+      font-variation-settings: "wdth" 125;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #F7B500;
+      margin-bottom: 12px;
+    }
+    .lost-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: #E8491D;
+    }
+    h1 {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 span { color: #F7B500; }
+    p {
+      font-size: 0.98rem;
+      line-height: 1.58;
+      color: rgba(243, 230, 207, 0.88);
+      margin-bottom: 28px;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: #F7B500;
+      color: #1A1412;
+      text-decoration: none;
+      font-family: 'Archivo', sans-serif;
+      font-stretch: 125%;
+      font-variation-settings: "wdth" 125;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-back:hover, .btn-back:focus-visible {
+      transform: translateY(-2px);
+      background: #FFFFFF;
+      outline: 2px solid #F7B500;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main class="lost-card">
+    <svg class="lost-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect width="64" height="64" rx="16" fill="#640B24"/>
+      <circle cx="32" cy="34" r="19" stroke="#F7B500" stroke-width="3.5"/>
+      <path d="M22 33C24 25 31 19 32 14C36 19 41 25 39 33C42 30 44 27 44 24C46 32 42 42 32 43C22 43 19 37 22 33Z" fill="#E8491D"/>
+      <path d="M27 34C28 30 31 26 32 23C34 27 36 30 34.5 35C33.5 38 28.5 38.5 27 34Z" fill="#F7B500"/>
+      <path d="M40 24L53 13" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="lost-eyebrow">Error 404 · Kitchen Missing</div>
+    <h1>Wrong <span>Course</span></h1>
+    <p>That page isn’t on tonight’s pass. Step back to the rotating table to explore our dishes, cocktails, and sunset reservations.</p>
+    <a id="back-home" class="btn-back" href="https://kausikhussain.github.io/the-wok-experience/">Back to the table →</a>
+  </main>
+  <script>
+    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+      document.getElementById('back-home').href = '/index.html';
+    }
+  </script>
+</body>
+</html>

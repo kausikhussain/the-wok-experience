@@ -1,0 +1,29 @@
+# Cloudflare Pages / Netlify HTTP headers configuration
+# GitHub Pages ignores _headers and serves immutable-free defaults; use these
+# rules if connecting this repo to Cloudflare Pages or Netlify.
+#
+# Filenames are not content-hashed/fingerprinted, so static assets use shorter
+# max-age windows paired with revalidation instead of long `immutable` TTLs.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/index.html
+  Cache-Control: no-cache
+
+/404.html
+  Cache-Control: no-cache
+
+/
+  Cache-Control: no-cache
+
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/css/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/js/*
+  Cache-Control: public, max-age=3600, must-revalidate

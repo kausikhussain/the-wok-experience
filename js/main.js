@@ -99,6 +99,36 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
   }
 
+  // 2b. Keep Restaurant JSON-LD schema synced with data.js single source of truth
+  const jsonLdEl = document.getElementById('restaurant-jsonld');
+  if (jsonLdEl) {
+    const hoursSpecs = Object.values(WOK_DATA.restaurant.openingHours || {})
+      .filter((h) => !h.closed && h.open && h.close)
+      .map((h) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: h.day,
+        opens: h.open,
+        closes: h.close
+      }));
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'Restaurant',
+      name: WOK_DATA.restaurant.fullName,
+      url: 'https://kausikhussain.github.io/the-wok-experience/',
+      image: 'https://kausikhussain.github.io/the-wok-experience/assets/img/og-image.jpg',
+      servesCuisine: ['Chinese', 'Sichuan', 'Cantonese', 'Dim Sum'],
+      priceRange: `${WOK_DATA.restaurant.currency}${WOK_DATA.restaurant.currency}–${WOK_DATA.restaurant.currency}${WOK_DATA.restaurant.currency}${WOK_DATA.restaurant.currency}`,
+      acceptsReservations: true,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: WOK_DATA.restaurant.address
+      },
+      telephone: WOK_DATA.restaurant.phone,
+      openingHoursSpecification: hoursSpecs
+    };
+    jsonLdEl.textContent = JSON.stringify(schema, null, 2);
+  }
+
   // 3. Mobile Nav Drawer
   const mobileToggle = document.getElementById('nav-menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');

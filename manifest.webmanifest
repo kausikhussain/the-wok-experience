@@ -1,5 +1,5 @@
 {
-  "name": "The Wok – Chinese Kitchen by the Sea",
+  "name": "The Wok, Chinese Kitchen by the Sea",
   "short_name": "The Wok",
   "description": "Fire. Flavour. The Sea. Contemporary Chinese kitchen, bamboo dim sum, and coastal cocktail bar.",
   "start_url": "./index.html",
@@ -11,6 +11,16 @@
       "src": "assets/icons/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/icons/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ]
 }

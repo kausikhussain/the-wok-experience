@@ -1,7 +1,11 @@
 # The Wok – Chinese Kitchen by the Sea
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-B3123C?style=for-the-badge)](https://kausikhussain.github.io/the-wok-experience/)
+
 **FIRE. FLAVOUR. THE SEA.**  
 A zero-framework, zero-build-step interactive restaurant website built with semantic HTML5, modern CSS3, and modular vanilla JavaScript ES modules.
+
+**Live demo:** [https://kausikhussain.github.io/the-wok-experience/](https://kausikhussain.github.io/the-wok-experience/)
 
 ---
 
@@ -15,6 +19,19 @@ python -m http.server 8000
 
 Then open **http://localhost:8000** in your browser.  
 *(Any static server — `npx serve .`, Nginx, Caddy, Cloudflare Pages, or Vercel — works with zero build configuration.)*
+
+---
+
+## Deployment
+
+### GitHub Pages (Automated via GitHub Actions)
+Pushes to `main` (or manual runs of `.github/workflows/deploy.yml`) deploy directly to **https://kausikhussain.github.io/the-wok-experience/** using `actions/configure-pages`, `actions/upload-pages-artifact` (root path `.`), and `actions/deploy-pages`. `.nojekyll` is present at the root so static files pass through untouched.
+
+### Cloudflare Pages (Optional Second Host)
+`_headers` is pre-configured with security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`) and revalidating cache TTLs suitable for non-fingerprinted static assets:
+- **Cloudflare Dashboard → Workers & Pages → Create → Connect to Git**
+- Select `kausikhussain/the-wok-experience`
+- **Framework preset:** `None` · **Build command:** *(leave empty)* · **Build output directory:** `/`
 
 ---
 
