@@ -6,16 +6,6 @@
 import { WOK_DATA } from './data.js';
 import * as U from './utils.js';
 import { initHero } from './hero.js';
-import { initTableBuilder } from './table-builder.js';
-import { initKitchen } from './kitchen.js';
-import { initDining } from './dining.js';
-import { initCocktails } from './cocktails.js';
-import { initOffers } from './offers.js';
-import { initMenuBook } from './menu-book.js';
-import { initFireSteam } from './fire-steam.js';
-import { initBarNights } from './bar-nights.js';
-import { initVenueExplorer } from './venue-explorer.js';
-import { initBooking } from './booking.js';
 
 function initOpeningReveal() {
   const overlay = document.getElementById('intro-overlay');
@@ -43,11 +33,11 @@ function initOpeningReveal() {
     } catch {
       // ignore
     }
-    setTimeout(() => overlay.remove(), 480);
+    setTimeout(() => overlay.remove(), 340);
   };
 
   overlay.querySelector('#intro-skip')?.addEventListener('click', dismiss);
-  setTimeout(dismiss, 950);
+  setTimeout(dismiss, 620);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -159,19 +149,47 @@ document.addEventListener('DOMContentLoaded', () => {
     lnk.addEventListener('click', closeMobileDrawer);
   });
 
-  // 4. Initialize All Sections
+  // 4. Initialize Above-the-Fold Hero immediately, then hydrate below-the-fold sections
   initHero();
-  initTableBuilder();
-  initKitchen();
-  initDining();
-  initCocktails();
-  initOffers();
-  initMenuBook();
-  initFireSteam();
-  initBarNights();
-  initVenueExplorer(closeMobileDrawer);
-  initBooking();
-  U.initLazyVideos();
+
+  requestAnimationFrame(() => {
+    Promise.all([
+      import('./table-builder.js'),
+      import('./kitchen.js'),
+      import('./dining.js'),
+      import('./cocktails.js'),
+      import('./offers.js'),
+      import('./menu-book.js'),
+      import('./fire-steam.js'),
+      import('./bar-nights.js'),
+      import('./venue-explorer.js'),
+      import('./booking.js')
+    ]).then(([
+      { initTableBuilder },
+      { initKitchen },
+      { initDining },
+      { initCocktails },
+      { initOffers },
+      { initMenuBook },
+      { initFireSteam },
+      { initBarNights },
+      { initVenueExplorer },
+      { initBooking }
+    ]) => {
+      initTableBuilder();
+      initKitchen();
+      initDining();
+      initCocktails();
+      initOffers();
+      initMenuBook();
+      initFireSteam();
+      initBarNights();
+      initVenueExplorer(closeMobileDrawer);
+      initBooking();
+      U.initLazyVideos();
+      requestAnimationFrame(() => U.measureRects());
+    });
+  });
 
   // 5. Policy Info Toggle in Footer
   const policyToggle = document.getElementById('footer-policy-toggle');
