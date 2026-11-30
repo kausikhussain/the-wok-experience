@@ -1,0 +1,245 @@
+/* ==========================================================================
+   SECTION 6.9 — EVERY NIGHT HAS A MOOD (BAR NIGHTS MARQUEE) (css/bar-nights.css)
+   ========================================================================== */
+
+.bar-nights-section {
+  background: var(--white);
+  padding: clamp(24px, 4vw, 52px) 0;
+}
+
+.bar-nights-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(155deg, #BA133F 0%, #8C0C2E 100%);
+  color: var(--white);
+  padding: clamp(32px, 5vw, 56px) 0 clamp(38px, 5vw, 62px);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.bar-nights-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  padding-inline: clamp(22px, 4vw, 54px);
+  margin-bottom: clamp(26px, 3.5vw, 40px);
+}
+
+.nights-pause-btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--white);
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.bar-nights-header__eyebrow {
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--yellow);
+  text-transform: uppercase;
+}
+
+.bar-nights-header__title {
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: clamp(2rem, 4.4vw, 3.8rem);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+/* Marquee Strip */
+.nights-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 0 28px;
+}
+
+.nights-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  width: max-content;
+  will-change: transform;
+  animation: nightsLoop 38s linear infinite;
+}
+
+.nights-marquee.is-paused .nights-track,
+.nights-marquee:hover .nights-track {
+  animation-play-state: paused;
+}
+
+@keyframes nightsLoop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.night-card {
+  position: relative;
+  width: 296px;
+  flex-shrink: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 22px 42px -16px rgba(34, 4, 12, 0.55);
+  transform: rotate(var(--tilt, -1.6deg));
+  transition: transform 0.34s var(--ease-out), box-shadow 0.34s ease;
+  cursor: pointer;
+}
+
+.night-card:nth-child(even) {
+  --tilt: 1.6deg;
+}
+
+.night-card:hover,
+.night-card.is-open {
+  transform: rotate(0deg) translateY(-10px);
+  box-shadow: 0 32px 58px -14px rgba(20, 2, 8, 0.65);
+  z-index: 5;
+}
+
+.night-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #230E12;
+}
+
+.night-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.night-card:hover .night-card__media img,
+.night-card.is-open .night-card__media img {
+  transform: scale(1.05);
+}
+
+.night-card__pill {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.night-card__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.night-card__title {
+  font-family: var(--font-display);
+  font-size: 1.72rem;
+  color: var(--crimson);
+}
+
+.night-card__arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(179, 18, 60, 0.08);
+  color: var(--crimson);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.96rem;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.night-card:hover .night-card__arrow,
+.night-card.is-open .night-card__arrow {
+  background: var(--crimson);
+  color: var(--white);
+  transform: rotate(45deg);
+}
+
+/* Accordion Details Panel */
+.night-card__details {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease-out);
+}
+
+.night-card:hover .night-card__details,
+.night-card.is-open .night-card__details {
+  grid-template-rows: 1fr;
+}
+
+.night-card__details-inner {
+  overflow: hidden;
+  padding: 0 18px;
+}
+
+.night-card:hover .night-card__details-inner,
+.night-card.is-open .night-card__details-inner {
+  padding-bottom: 18px;
+}
+
+.night-card__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 8px;
+  border-top: 1px solid rgba(26, 20, 18, 0.1);
+  border-bottom: 1px solid rgba(26, 20, 18, 0.1);
+  margin-bottom: 10px;
+  font-size: 0.76rem;
+}
+
+.night-card__meta-label {
+  color: var(--muted);
+}
+
+.night-card__meta-val {
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.night-card__desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .bar-nights-card {
+    border-radius: 26px;
+  }
+
+  .night-card {
+    width: 260px;
+  }
+}

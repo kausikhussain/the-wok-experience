@@ -1,0 +1,358 @@
+/* ==========================================================================
+   SECTION 6.6 — OFFERS PROMO SLIDER (css/offers.css)
+   ========================================================================== */
+
+.offers-section {
+  background: var(--white);
+  padding: clamp(32px, 5vw, 72px) 0;
+}
+
+.offers-shell {
+  position: relative;
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.offers-viewport {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 38px,
+      rgba(0, 0, 0, 0.08) 38px,
+      rgba(0, 0, 0, 0.08) 40px
+    ),
+    repeating-conic-gradient(
+      from 0deg at 68% 50%,
+      rgba(255, 255, 255, 0.03) 0deg 10deg,
+      transparent 10deg 20deg
+    ),
+    radial-gradient(circle at 70% 50%, #C81B45 0%, #980E32 52%, #680720 100%);
+  color: var(--white);
+  touch-action: pan-y;
+}
+
+.offers-track {
+  display: flex;
+  transition: transform 0.55s var(--ease-out);
+  will-change: transform;
+}
+
+.offer-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  padding: clamp(28px, 4.5vw, 52px) clamp(26px, 5vw, 60px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 24px;
+  min-height: 410px;
+}
+
+.offer-slide__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  z-index: 3;
+}
+
+.offer-slide__brand {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  margin-bottom: 14px;
+}
+
+.offer-slide__brand small {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  color: var(--yellow);
+}
+
+.offer-slide__eyebrow {
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  color: var(--yellow);
+  transform: rotate(-3deg);
+  margin-bottom: 4px;
+}
+
+.offer-slide__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.4vw, 4.8rem);
+  line-height: 0.88;
+  color: var(--white);
+}
+
+.offer-slide__subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 0.94;
+  color: var(--yellow);
+  margin-bottom: 12px;
+}
+
+.offer-slide__schedule {
+  display: inline-block;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding-bottom: 4px;
+  border-bottom: 2.5px solid var(--yellow);
+  transform: rotate(-2deg);
+  margin-bottom: 22px;
+}
+
+.offer-slide__bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.offer-slide__delivery {
+  text-align: center;
+  transform: rotate(-5deg);
+}
+
+.offer-slide__delivery strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 0.96;
+  color: var(--yellow);
+}
+
+.offer-slide__delivery span {
+  font-size: 0.78rem;
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* ---- Right Orbit Dish & Stamp ---- */
+.offer-slide__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 310px;
+}
+
+.offer-slide__orbit {
+  position: relative;
+  width: clamp(230px, 28vw, 310px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.offer-slide__orbit-ring {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.36);
+  pointer-events: none;
+}
+
+.offer-slide__dish {
+  position: relative;
+  z-index: 2;
+  width: 96%;
+  height: 96%;
+  object-fit: contain;
+}
+
+.offer-slide__prop {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.offer-slide__stamp {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  z-index: 4;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.65);
+  background: rgba(88, 6, 26, 0.56);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(11deg);
+  box-shadow: 0 0 0 6px rgba(88, 6, 26, 0.45);
+}
+
+.offer-slide__stamp-top {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.offer-slide__stamp-mid {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 0.92;
+  color: var(--yellow);
+}
+
+.offer-slide__stamp-mid small {
+  font-size: 0.72rem;
+  color: var(--white);
+  margin-right: 2px;
+}
+
+.offer-slide__stamp-bot {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* ---- Slider Arrows & Dots ---- */
+.offers-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cream-soft);
+  color: var(--ink);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.offers-arrow:hover {
+  background: var(--yellow);
+  transform: translateY(-50%) scale(1.07);
+}
+
+.offers-arrow--prev {
+  left: -20px;
+}
+
+.offers-arrow--next {
+  right: -20px;
+}
+
+.offers-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.offers-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.offers-pause {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(179, 18, 60, 0.28);
+  color: var(--crimson);
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.offers-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(179, 18, 60, 0.24);
+  overflow: hidden;
+  transition: width 0.3s var(--ease-out), background-color 0.25s ease;
+}
+
+.offers-dot.is-active {
+  width: 44px;
+  background: rgba(179, 18, 60, 0.22);
+}
+
+.offers-dot.is-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--crimson);
+  transform-origin: left center;
+  transform: scaleX(var(--dot-progress, 1));
+}
+
+@media (max-width: 860px) {
+  .offer-slide {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 30px 22px 26px;
+  }
+
+  .offer-slide__copy {
+    align-items: center;
+  }
+
+  .offer-slide__bottom-row {
+    justify-content: center;
+  }
+
+  .offer-slide__visual {
+    min-height: 240px;
+  }
+
+  .offer-slide__stamp {
+    width: 92px;
+    height: 92px;
+    top: -6px;
+    right: -4px;
+  }
+
+  .offers-arrow {
+    top: auto;
+    bottom: 22px;
+    transform: none;
+    width: 40px;
+    height: 40px;
+  }
+
+  .offers-arrow:hover {
+    transform: scale(1.06);
+  }
+
+  .offers-arrow--prev {
+    left: 14px;
+  }
+
+  .offers-arrow--next {
+    right: 14px;
+  }
+}

@@ -1,0 +1,299 @@
+/* ==========================================================================
+   SECTION 6.5 — COCKTAIL REEL & JELLY RIBBON (css/cocktails.css)
+   ========================================================================== */
+
+.cocktails-section {
+  position: relative;
+  background: var(--white);
+  /* Height set dynamically in JS on desktop for pinned horizontal scroll */
+}
+
+.cocktails-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  padding: 78px 0 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* ---- Interactive Jelly Ribbon ---- */
+.jelly-ribbon {
+  position: relative;
+  width: 100%;
+  height: 104px;
+  margin-bottom: -10px;
+  z-index: 4;
+  touch-action: pan-y;
+}
+
+.jelly-ribbon__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.jelly-ribbon__band {
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 50;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jelly-ribbon__text {
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  fill: var(--cream);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* ---- Typing Headline ---- */
+.cocktails-header {
+  position: relative;
+  z-index: 2;
+  padding-inline: var(--gutter);
+  margin-bottom: -14px;
+}
+
+.cocktails-header__eyebrow {
+  color: var(--crimson);
+  margin-bottom: 6px;
+}
+
+.cocktails-header__title {
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(2.4rem, 6vw, 5.4rem);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--crimson);
+  text-transform: uppercase;
+  min-height: 1.05em;
+}
+
+.cocktails-header__cursor {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.85em;
+  margin-left: 4px;
+  vertical-align: -0.04em;
+  background: var(--orange);
+  animation: caretBlink 0.9s steps(2, start) infinite;
+}
+
+.cocktails-header__cursor.is-settled {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ---- Horizontal Reel Track ---- */
+.cocktails-viewport {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  overflow: visible;
+  padding: 36px 0 18px;
+}
+
+.cocktails-track {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.4vw, 34px);
+  padding-inline: var(--gutter);
+  width: max-content;
+  will-change: transform;
+}
+
+.cocktail-card {
+  position: relative;
+  width: clamp(256px, 21vw, 320px);
+  flex-shrink: 0;
+  transform: rotate(var(--base-tilt, 0deg));
+  transition: transform 0.35s var(--ease-out);
+  will-change: transform;
+}
+
+.cocktail-card:hover {
+  z-index: 8;
+}
+
+.cocktail-card__num {
+  position: absolute;
+  top: -30px;
+  right: 14px;
+  z-index: 5;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 4vw, 4.2rem);
+  line-height: 0.9;
+  color: var(--orange);
+  text-shadow: 0 6px 14px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.cocktail-card__frame {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #1C100E;
+  box-shadow: var(--shadow-card);
+}
+
+.cocktail-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.cocktail-card:hover .cocktail-card__img {
+  transform: scale(1.06);
+}
+
+.cocktail-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 8, 8, 0.04) 45%, rgba(16, 8, 8, 0.88) 100%);
+}
+
+.cocktail-card__meta {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  color: var(--white);
+}
+
+.cocktail-card__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.2vw, 2.15rem);
+  line-height: 0.96;
+  margin-bottom: 4px;
+}
+
+.cocktail-card__desc {
+  font-size: 0.78rem;
+  line-height: 1.38;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cocktail-card__price {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(26, 20, 18, 0.88);
+  color: var(--yellow);
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+/* ---- Bottom Progress Pill ---- */
+.cocktails-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-inline: var(--gutter);
+  margin-top: 8px;
+}
+
+.cocktails-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--cream-soft);
+  border: 1px solid rgba(179, 18, 60, 0.16);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.2);
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--crimson);
+}
+
+.cocktails-progress-bar {
+  width: 78px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(179, 18, 60, 0.18);
+  overflow: hidden;
+}
+
+.cocktails-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--crimson);
+  transform-origin: left center;
+  transform: scaleX(0.125);
+}
+
+/* ---- Mobile Native Horizontal Swipe (No heavy pin!) ---- */
+@media (max-width: 860px) {
+  .cocktails-section {
+    height: auto !important;
+  }
+
+  .cocktails-sticky {
+    position: relative;
+    min-height: auto;
+    padding: 46px 0 38px;
+  }
+
+  .jelly-ribbon {
+    height: 78px;
+    margin-bottom: 4px;
+  }
+
+  .jelly-ribbon__band {
+    stroke-width: 44;
+  }
+
+  .cocktails-header {
+    margin-bottom: 6px;
+  }
+
+  .cocktails-header__title {
+    font-size: clamp(2.2rem, 11vw, 3.4rem);
+  }
+
+  .cocktails-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 34px 0 16px;
+  }
+
+  .cocktails-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cocktail-card {
+    width: 248px;
+    scroll-snap-align: center;
+  }
+
+  .cocktails-footer {
+    justify-content: center;
+  }
+}

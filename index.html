@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Wok – Chinese Kitchen by the Sea</title>
+  <meta name="description" content="Fire. Flavour. The Sea. The Wok – contemporary Chinese kitchen, hand-folded dim sum, 400°C wok hei plates, and coastal cocktail bar." />
+  <meta name="author" content="Sk Kausik Hussain" />
+  <meta name="theme-color" content="#B3123C" />
+
+  <!-- Open Graph & Icons -->
+  <meta property="og:title" content="The Wok – Chinese Kitchen by the Sea" />
+  <meta property="og:description" content="Fire. Flavour. The Sea. Hand-folded dim sum, roaring wok stations, coastal cocktails, and beachfront dining." />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:image" content="assets/dishes/kungpao-1024.webp" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Single consolidated font request (Anton + Archivo normal & expanded) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,100,400..700;0,125,700..900;1,100,400..600&display=swap" />
+
+  <!-- Preload initial Hero LCP dish image -->
+  <link rel="preload" as="image" href="assets/dishes/kungpao-480.webp" />
+
+  <!-- Modular stylesheets -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/table-builder.css" />
+  <link rel="stylesheet" href="css/kitchen.css" />
+  <link rel="stylesheet" href="css/dining.css" />
+  <link rel="stylesheet" href="css/cocktails.css" />
+  <link rel="stylesheet" href="css/offers.css" />
+  <link rel="stylesheet" href="css/menu-book.css" />
+  <link rel="stylesheet" href="css/fire-steam.css" />
+  <link rel="stylesheet" href="css/bar-nights.css" />
+  <link rel="stylesheet" href="css/booking.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+
+  <!-- Structured Data (strictly honest; no invented reviews or ratings) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "The Wok – Chinese Kitchen by the Sea",
+    "servesCuisine": ["Chinese", "Sichuan", "Cantonese", "Dim Sum"],
+    "priceRange": "₹₹–₹₹₹",
+    "acceptsReservations": true,
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"],
+        "opens": "17:30",
+        "closes": "23:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Friday", "Saturday", "Sunday"],
+        "opens": "12:00",
+        "closes": "23:30"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Screen-reader live region for order & state changes -->
+  <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Lightweight First-Visit Opening Reveal (skipped for reduced-motion, instant skip) -->
+  <div class="intro-overlay" id="intro-overlay" aria-hidden="true">
+    <div class="intro-overlay__inner">
+      <div class="intro-overlay__mark">THE WOK</div>
+      <div class="intro-overlay__line"></div>
+      <div class="intro-overlay__credo">FIRE. FLAVOUR. THE SEA.</div>
+      <button type="button" class="intro-overlay__skip" id="intro-skip">ENTER →</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PERSISTENT CHROME: FLOATING CRIMSON PILL NAV
+       ===================================================================== -->
+  <header class="site-nav-wrap">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#hero" class="nav-logo" aria-label="The Wok home">
+        <svg class="nav-logo__mark" viewBox="0 0 132 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <text x="6" y="18" fill="#FFFFFF" font-family="Archivo, sans-serif" font-weight="900" font-size="13" letter-spacing="1.4">THE</text>
+          <path d="M8 23L14 48H21L25 32L29 48H36L42 23H34L31.5 37L28 23H22L18.5 37L16 23H8Z" fill="#FFFFFF"/>
+          <circle cx="62" cy="35" r="13.5" fill="#F7B500" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="4.2"/>
+          <path d="M55 34C56 29 61 24 62 21C65 25 68 28 67 34C69 32 70 30 70 28C72 33 70 40 62 41C55 41 53 37 55 34Z" fill="#E8491D"/>
+          <path d="M59 35C59.5 32 62 29 63 27C64.5 30 65.5 32 64.5 35.5C63.5 37.5 60 38 59 35Z" fill="#F7B500"/>
+          <path d="M68 28L86 15" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M84 23V48H92V38L102 48H113L99 35L112 23H101L92 33V23H84Z" fill="#FFFFFF"/>
+        </svg>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-links__link is-active" href="#hero" data-section="hero">HOME</a></li>
+        <li><a class="nav-links__link" href="#cocktails" data-section="cocktails">COCKTAILS</a></li>
+        <li><a class="nav-links__link" href="#menu-book" data-section="menu">MENU</a></li>
+        <li><a class="nav-links__link" href="#kitchen" data-section="kitchen">KITCHEN</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-book-3d" data-open-venue>BOOK IN 3D</button>
+        <a href="#booking" class="nav-book-cta">
+          <span>BOOK A TABLE</span>
+          <span class="nav-book-cta__circle" aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="nav-menu-toggle" id="nav-menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+            <path d="M1 2H19M1 7H19M1 12H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-progress" aria-hidden="true">
+        <div class="nav-progress__bar" id="nav-progress-bar"></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__panel">
+      <button type="button" class="mobile-drawer__close" id="mobile-drawer-close" aria-label="Close navigation">✕</button>
+      <nav class="mobile-drawer__links" aria-label="Mobile navigation">
+        <a href="#hero" class="mobile-drawer__link is-active" data-drawer-link>HOME <span>→</span></a>
+        <a href="#table-builder" class="mobile-drawer__link" data-drawer-link>SET YOUR TABLE <span>→</span></a>
+        <a href="#kitchen" class="mobile-drawer__link" data-drawer-link>KITCHEN <span>→</span></a>
+        <a href="#cocktails" class="mobile-drawer__link" data-drawer-link>COCKTAILS <span>→</span></a>
+        <a href="#menu-book" class="mobile-drawer__link" data-drawer-link>MENU BOOK <span>→</span></a>
+        <a href="#booking" class="mobile-drawer__link" data-drawer-link>BOOK A TABLE <span>→</span></a>
+      </nav>
+      <button type="button" class="pill-btn pill-btn--yellow" data-open-venue>EXPLORE VENUE IN 3D →</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ===================================================================
+         08. HERO: THE INTERACTIVE ROTATING DINNER TABLE
+         =================================================================== -->
+    <section id="hero" class="hero" data-nav="hero" tabindex="-1">
+      <div class="container hero__grid">
+        <div class="hero__info">
+          <div class="hero__brand-row">
+            <span class="hero__seal-glyph" aria-hidden="true">镬<br>气</span>
+            <span class="eyebrow">THE WOK · CHINESE KITCHEN BY THE SEA</span>
+          </div>
+
+          <div class="hero__counter-row">
+            <span><strong class="hero__counter-current" id="hero-num">03</strong> / 08</span>
+            <span class="hero__counter-rule" aria-hidden="true"></span>
+            <span class="hero__counter-chapter" id="hero-chapter">FROM THE WOK</span>
+          </div>
+
+          <div class="hero__copy-swap" id="hero-copy-swap">
+            <h1 class="hero__title" id="hero-title">
+              <span class="hero__title-line1">KUNG PAO</span>
+              <span class="hero__title-line2">PRAWNS</span>
+            </h1>
+            <p class="hero__desc" id="hero-desc">
+              Tiger prawns tossed at full flame with dried chillies, cashews and numbing Sichuan pepper.
+            </p>
+            <div class="hero__action-row">
+              <div class="hero__price-wrap">
+                <span class="diet-dot diet-dot--nonveg" id="hero-diet" aria-label="Non-vegetarian"></span>
+                <span class="hero__price" id="hero-price">₹895</span>
+              </div>
+              <button type="button" class="pill-btn pill-btn--white" id="hero-view-btn">
+                VIEW THE DISH →
+              </button>
+            </div>
+          </div>
+
+          <div class="hero__controls">
+            <button type="button" class="hero__arrow-btn" id="hero-prev" aria-label="Previous signature dish">←</button>
+            <div class="hero__segments" id="hero-segments" role="tablist" aria-label="Signature dishes"></div>
+            <button type="button" class="hero__arrow-btn" id="hero-next" aria-label="Next signature dish">→</button>
+          </div>
+
+          <p class="hero__hint">
+            <span class="hero__hint-dot" aria-hidden="true"></span>
+            <span>DRAG THE TABLE · TAP THE DISH TO SEE WHAT’S INSIDE</span>
+          </p>
+        </div>
+
+        <div class="hero__stage">
+          <div class="hero__table-anchor" id="hero-table-anchor" aria-label="Interactive rotating signature dishes table">
+            <div class="hero__active-halo" id="hero-active-halo" aria-hidden="true">
+              <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="130" cy="130" r="112" stroke="#E8491D" stroke-width="6" stroke-opacity="0.72" stroke-dasharray="18 5 42 7"/>
+                <circle cx="130" cy="130" r="100" stroke="#E8491D" stroke-width="14" stroke-opacity="0.34"/>
+                <circle cx="130" cy="130" r="88" stroke="#E8491D" stroke-width="26" stroke-opacity="0.22"/>
+                <circle cx="130" cy="130" r="122" stroke="#E8491D" stroke-width="2.5" stroke-opacity="0.52" stroke-dasharray="6 14 28 9"/>
+              </svg>
+            </div>
+
+            <div class="hero__table-disc" id="hero-table-disc">
+              <svg class="hero__cloth-svg" viewBox="0 0 800 800" aria-hidden="true">
+                <defs>
+                  <path id="clothRingPath" d="M 400,400 m -172,0 a 172,172 0 1,1 344,0 a 172,172 0 1,1 -344,0" />
+                </defs>
+                <circle cx="400" cy="400" r="142" fill="none" stroke="rgba(74,42,24,0.13)" stroke-width="1.5"/>
+                <circle cx="400" cy="400" r="204" fill="none" stroke="rgba(74,42,24,0.13)" stroke-width="1.5"/>
+                <text class="hero__cloth-ring-text">
+                  <textPath href="#clothRingPath" startOffset="6%">FIRE &amp; SMOKE · THE SEA · FIRE &amp; SMOKE · THE SEA · </textPath>
+                </text>
+              </svg>
+              <div id="hero-dishes-ring"></div>
+            </div>
+          </div>
+
+          <div class="hero__open-pill" id="hero-open-pill" aria-live="polite">
+            <span class="hero__open-dot" aria-hidden="true"></span>
+            <span id="hero-open-text">CHECKING HOURS…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dish Spotlight Overlay (Zooms plate + flies loose ingredients + allergens) -->
+    <div class="dish-inspect" id="dish-inspect" role="dialog" aria-modal="true" aria-labelledby="inspect-title" aria-hidden="true">
+      <div class="dish-inspect__card">
+        <button type="button" class="dish-inspect__close" id="inspect-close" aria-label="Close dish spotlight">✕</button>
+        <div class="dish-inspect__plate-stage">
+          <div class="dish-inspect__halo" aria-hidden="true"></div>
+          <div class="dish-inspect__props" id="inspect-props"></div>
+          <img class="dish-inspect__plate" id="inspect-plate" src="" alt="" width="520" height="520" decoding="async" />
+        </div>
+        <div class="dish-inspect__details">
+          <span class="eyebrow" id="inspect-chapter">FROM THE WOK</span>
+          <h2 class="dish-inspect__title" id="inspect-title">KUNG PAO PRAWNS</h2>
+          <p class="hero__desc" id="inspect-desc"></p>
+          <div class="dish-inspect__notes" id="inspect-notes"></div>
+          <p class="dish-inspect__allergens" id="inspect-allergens"></p>
+          <div class="dish-inspect__actions">
+            <span class="hero__price" id="inspect-price">₹895</span>
+            <button type="button" class="pill-btn pill-btn--yellow" id="inspect-add-btn">+ ADD TO MY TABLE</button>
+            <button type="button" class="pill-btn pill-btn--outline-light" id="inspect-done-btn">CLOSE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         09. SET YOUR OWN TABLE
+         =================================================================== -->
+    <section id="table-builder" class="table-builder" data-nav="menu">
+      <div class="container table-builder__layout">
+        <div class="builder-table-col">
+          <div class="builder-table">
+            <div class="builder-table__cloth">
+              <div class="builder-table__empty" id="builder-empty-hint">
+                <p class="builder-table__empty-title">TAP + TO SET YOUR TABLE</p>
+                <p class="builder-table__empty-sub">Build your feast and carry the pre-order directly into your booking.</p>
+              </div>
+              <div class="builder-table__slots" id="builder-table-slots"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="builder-menu-col">
+          <span class="eyebrow" style="color: var(--crimson); margin-bottom: 8px;">INTERACTIVE PRE-ORDER</span>
+          <h2 class="builder-heading">SET YOUR OWN TABLE</h2>
+
+          <div class="builder-tabs" id="builder-tabs" role="tablist" aria-label="Dish categories"></div>
+          <div class="builder-list" id="builder-list" role="tabpanel"></div>
+        </div>
+
+        <aside class="table-ticket" id="table-ticket" aria-label="Your table pre-order ticket">
+          <div class="table-ticket__head">
+            <div class="table-ticket__count" id="ticket-count">— 0 ITEMS</div>
+            <div class="table-ticket__title-row">
+              <h3 class="table-ticket__title">YOUR TABLE</h3>
+              <button type="button" class="table-ticket__clear" id="ticket-clear">CLEAR TABLE</button>
+            </div>
+          </div>
+          <div class="table-ticket__body">
+            <div class="table-ticket__items" id="ticket-items">
+              <p class="table-ticket__empty">Tap + on any dish to drop it onto your table.</p>
+            </div>
+            <div class="table-ticket__perforation" aria-hidden="true"></div>
+            <div class="table-ticket__total-row">
+              <span class="table-ticket__total-label">TOTAL</span>
+              <span class="table-ticket__total-val" id="ticket-total">₹0</span>
+            </div>
+            <p class="table-ticket__tax-note">Prices in ₹ INR · Applicable taxes extra</p>
+            <button type="button" class="pill-btn pill-btn--yellow table-ticket__cta" id="ticket-order-cta">
+              <span>ORDER WITH MY BOOKING</span>
+              <span class="table-ticket__cta-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="container">
+        <button type="button" class="mobile-ticket-bar" id="mobile-ticket-bar" aria-expanded="false">
+          <span class="mobile-ticket-bar__info">
+            <span class="mobile-ticket-bar__badge" id="mobile-ticket-count">0</span>
+            <span>YOUR TABLE</span>
+          </span>
+          <span class="font-anton" style="font-size: 1.35rem; color: var(--yellow);" id="mobile-ticket-total">₹0</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         10. THE KITCHEN & CURATED DINING SETS
+         =================================================================== -->
+    <section id="kitchen" class="kitchen-section" data-nav="kitchen">
+      <div class="container">
+        <div class="kitchen-hero">
+          <video
+            class="kitchen-hero__video"
+            id="kitchen-video"
+            data-poster="assets/video/wok-line-poster.webp"
+            data-src-desktop="assets/video/wok-line.mp4"
+            data-src-mobile="assets/video/wok-line-540p.mp4"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="Live wok station kitchen flames"
+          ></video>
+          <div class="kitchen-hero__scrim" aria-hidden="true"></div>
+          <div class="kitchen-hero__content">
+            <span class="eyebrow kitchen-hero__eyebrow">THE KITCHEN</span>
+            <h2 class="kitchen-hero__title">
+              CLEAN FLAVOURS, FIERCE FIRE, <em>HONEST</em> INGREDIENTS
+            </h2>
+            <p class="kitchen-hero__copy">
+              No clutter, no shortcuts. A seasoned wok, a hot flame, and ingredients that speak for themselves — filmed on our line.
+            </p>
+            <a href="#menu-book" class="pill-btn pill-btn--outline-light">SEE THE MENU →</a>
+            <p class="kitchen-hero__caption"><span>01</span> FULL FLAME · LIVE FROM THE LINE</p>
+          </div>
+        </div>
+
+        <div class="combos-grid" id="combos-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         11. DINING AT THE WOK (EXPANDING PHOTO STRIPS)
+         =================================================================== -->
+    <section id="dining" class="dining-section" data-nav="kitchen">
+      <div class="container">
+        <div class="dining-header">
+          <span class="eyebrow eyebrow--center dining-header__eyebrow">FOOD &amp; DRINKS</span>
+          <h2 class="dining-header__title">DINING AT THE WOK</h2>
+          <p class="dining-header__sub">A concise kitchen menu: honest plates built around clean ingredients and careful fire.</p>
+        </div>
+
+        <div class="dining-strips" id="dining-strips" role="list"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         12. THE COCKTAIL REEL & JELLY RIBBON
+         =================================================================== -->
+    <section id="cocktails" class="cocktails-section" data-nav="cocktails">
+      <div class="cocktails-sticky" id="cocktails-sticky">
+        <div class="jelly-ribbon" id="jelly-ribbon" aria-hidden="true">
+          <svg class="jelly-ribbon__svg" viewBox="0 0 1440 110" preserveAspectRatio="none">
+            <defs>
+              <path id="jellyWavePath" d="M -80,55 Q 180,25 360,55 T 720,55 T 1080,55 T 1440,55 T 1800,55" />
+            </defs>
+            <path class="jelly-ribbon__band" id="jelly-band-path" d="M -80,55 Q 180,25 360,55 T 720,55 T 1080,55 T 1440,55 T 1800,55" />
+            <text class="jelly-ribbon__text" dy="6">
+              <textPath id="jelly-text-path" href="#jellyWavePath" startOffset="0%"></textPath>
+            </text>
+          </svg>
+        </div>
+
+        <div class="cocktails-header">
+          <span class="eyebrow cocktails-header__eyebrow">COASTAL MIXOLOGY</span>
+          <h2 class="cocktails-header__title" aria-label="Wildly, seriously, deliciously delicious cocktails">
+            <span id="cocktail-typing">DELICIOUS.</span><span class="cocktails-header__cursor" id="cocktail-cursor" aria-hidden="true"></span>
+          </h2>
+        </div>
+
+        <div class="cocktails-viewport" id="cocktails-viewport">
+          <div class="cocktails-track" id="cocktails-track"></div>
+        </div>
+
+        <div class="cocktails-footer">
+          <div class="cocktails-progress-pill" aria-live="off">
+            <span>SCROLL →</span>
+            <span class="cocktails-progress-bar"><span class="cocktails-progress-fill" id="cocktails-progress-fill"></span></span>
+            <span id="cocktails-progress-label">01 / 08</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         13. OFFERS PROMO SLIDER
+         =================================================================== -->
+    <section id="offers" class="offers-section" data-nav="cocktails">
+      <div class="container">
+        <div class="offers-shell" id="offers-shell">
+          <button type="button" class="offers-arrow offers-arrow--prev" id="offers-prev" aria-label="Previous offer">‹</button>
+          <div class="offers-viewport" id="offers-viewport">
+            <div class="offers-track" id="offers-track"></div>
+          </div>
+          <button type="button" class="offers-arrow offers-arrow--next" id="offers-next" aria-label="Next offer">›</button>
+          <div class="offers-controls-row">
+            <div class="offers-dots" id="offers-dots" role="tablist" aria-label="Offer slides"></div>
+            <button type="button" class="offers-pause" id="offers-pause" aria-pressed="false" aria-label="Pause offers slideshow">❚❚ PAUSE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         14. THE MENU BOOK + ACCESSIBLE MENU FALLBACK
+         =================================================================== -->
+    <section id="menu-book" class="menu-book-section" data-nav="menu" tabindex="-1">
+      <div class="menu-book-sticky" id="menu-book-sticky">
+        <div class="menu-book-watermark" aria-hidden="true">镬气食谱</div>
+
+        <div class="menu-book-header">
+          <span class="eyebrow eyebrow--center menu-book-header__eyebrow">THE MENU</span>
+          <h2 class="menu-book-header__title">OPEN THE <span>BOOK</span></h2>
+        </div>
+
+        <div class="book-stage">
+          <div class="book-shell" id="book-shell">
+            <div class="book-spread" id="book-spread">
+              <div class="book-base-back" aria-hidden="true"></div>
+              <div class="book-spine-shadow" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-controls-stack">
+          <div class="book-chips-bar">
+            <button type="button" class="book-nav-arrow" id="book-prev-btn" aria-label="Previous chapter">←</button>
+            <div class="book-chips" id="book-chips" role="tablist" aria-label="Menu chapters"></div>
+            <button type="button" class="book-nav-arrow" id="book-next-btn" aria-label="Next chapter">→</button>
+          </div>
+          <button type="button" class="accessible-menu-toggle" id="accessible-menu-toggle" aria-expanded="false" aria-controls="accessible-menu-panel">
+            VIEW FULL TEXT MENU
+          </button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="accessible-menu-panel" id="accessible-menu-panel" hidden></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         15. FIRE & STEAM SPLIT WIPE
+         =================================================================== -->
+    <section id="fire-steam" class="fire-steam-section" data-nav="kitchen">
+      <div class="fs-marquee fs-marquee--top" aria-hidden="true">
+        <div class="fs-marquee__track" id="fs-marquee-top"></div>
+      </div>
+
+      <div class="container fs-frame-wrap">
+        <div class="fs-frame" id="fs-frame">
+          <div class="fs-pane fs-pane--steam">
+            <video
+              class="fs-pane__video"
+              data-poster="assets/video/steam-station-poster.webp"
+              data-src-desktop="assets/video/steam-station.mp4"
+              data-src-mobile="assets/video/steam-station-540p.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label="Bamboo dim sum steam station"
+            ></video>
+            <div class="fs-pane__scrim" aria-hidden="true"></div>
+            <div class="fs-station fs-station--steam">
+              <span class="fs-station__num">03</span>
+              <span class="fs-station__title">STEAM</span>
+              <span class="fs-station__sub">BAMBOO, SLOW &amp; SOFT</span>
+            </div>
+          </div>
+
+          <div class="fs-pane fs-pane--fire">
+            <video
+              class="fs-pane__video"
+              data-poster="assets/video/fire-station-poster.webp"
+              data-src-desktop="assets/video/fire-station.mp4"
+              data-src-mobile="assets/video/fire-station-540p.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label="Wok fire station at 400 degrees"
+            ></video>
+            <div class="fs-pane__scrim" aria-hidden="true"></div>
+            <div class="fs-station fs-station--fire">
+              <span class="fs-station__num">02</span>
+              <span class="fs-station__title">FIRE</span>
+              <span class="fs-station__sub">WOK HEI AT 400°</span>
+            </div>
+          </div>
+
+          <div class="fs-center-cta">
+            <h2 class="fs-center-cta__title">TWO STATIONS.<span>ONE KITCHEN.</span></h2>
+            <p class="fs-center-cta__sub">Watch both stations fire up from your table.</p>
+            <a href="#booking" class="pill-btn pill-btn--yellow">BOOK A RESERVATION →</a>
+          </div>
+
+          <div class="fs-glass-card">
+            <div>
+              <p class="fs-glass-card__eyebrow">TONIGHT · FROM 6 PM</p>
+              <p class="fs-glass-card__title">Pick your seat in 3D</p>
+            </div>
+            <button type="button" class="pill-btn pill-btn--white" style="min-height: 38px; padding: 8px 16px;" data-open-venue>EXPLORE THE VENUE →</button>
+          </div>
+
+          <div class="fs-divider" aria-hidden="true">
+            <button
+              type="button"
+              class="fs-handle"
+              id="fs-handle"
+              role="slider"
+              aria-label="Drag or use left and right arrows to compare Fire and Steam stations"
+              aria-valuemin="10"
+              aria-valuemax="90"
+              aria-valuenow="50"
+            >← →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fs-marquee fs-marquee--bottom" aria-hidden="true">
+        <div class="fs-marquee__track" id="fs-marquee-bottom"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         16. EVERY NIGHT HAS A MOOD (BAR NIGHTS MARQUEE)
+         =================================================================== -->
+    <section id="bar-nights" class="bar-nights-section" data-nav="cocktails">
+      <div class="container">
+        <div class="bar-nights-card">
+          <div class="bar-nights-header">
+            <span class="bar-nights-header__eyebrow">AT THE BAR THIS WEEK</span>
+            <h2 class="bar-nights-header__title">EVERY NIGHT HAS A MOOD.</h2>
+            <button type="button" class="nights-pause-btn" id="nights-pause-btn" aria-pressed="false" aria-label="Pause bar nights marquee">❚❚ PAUSE</button>
+          </div>
+
+          <div class="nights-marquee" id="nights-marquee">
+            <div class="nights-track" id="nights-track"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         18. RESERVATIONS & LIVE TICKET
+         =================================================================== -->
+    <section id="booking" class="booking-section" data-nav="booking">
+      <div class="container">
+        <div class="booking-card">
+          <div class="booking-visual">
+            <img class="booking-visual__photo" id="booking-zone-photo" src="assets/img/zone-sunset.webp" alt="Sunset deck beachfront dining" width="900" height="720" loading="lazy" decoding="async" />
+            <div class="booking-visual__scrim" aria-hidden="true"></div>
+
+            <div class="booking-visual__top">
+              <span class="eyebrow booking-visual__eyebrow">RESERVATIONS</span>
+              <h2 class="booking-visual__title">BOOK A <span>TABLE</span></h2>
+            </div>
+
+            <div class="booking-live-ticket" id="booking-live-ticket">
+              <div class="booking-live-ticket__head">
+                <span class="booking-live-ticket__brand">THE WOK · TABLE PASS</span>
+                <span class="booking-live-ticket__ref">LIVE TICKET</span>
+              </div>
+              <div class="booking-live-ticket__grid">
+                <div>
+                  <span class="ticket-kv__label">DATE</span>
+                  <span class="ticket-kv__val" id="ticket-view-date">—</span>
+                </div>
+                <div>
+                  <span class="ticket-kv__label">TIME</span>
+                  <span class="ticket-kv__val" id="ticket-view-time">—</span>
+                </div>
+                <div>
+                  <span class="ticket-kv__label">GUESTS</span>
+                  <span class="ticket-kv__val" id="ticket-view-guests">2 Guests</span>
+                </div>
+                <div>
+                  <span class="ticket-kv__label">SEAT ZONE</span>
+                  <span class="ticket-kv__val" id="ticket-view-zone">Sunset Deck</span>
+                </div>
+              </div>
+              <div class="booking-live-ticket__preorder" id="ticket-view-preorder" style="display: none;"></div>
+              <div class="booking-stamp" id="booking-stamp" aria-hidden="true">DEMO PREVIEW</div>
+            </div>
+          </div>
+
+          <form class="booking-form-wrap" id="booking-form" novalidate>
+            <p class="booking-mode-note" id="booking-mode-note"></p>
+
+            <div class="booking-preorder-banner" id="booking-preorder-banner">
+              <span id="booking-preorder-text"></span>
+              <button type="button" class="booking-preorder-clear" id="booking-preorder-clear">Remove</button>
+            </div>
+
+            <div>
+              <span class="booking-block__label">1. CHOOSE A DATE</span>
+              <div class="chip-row" id="booking-dates"></div>
+            </div>
+
+            <div>
+              <span class="booking-block__label">2. SEATING TIME</span>
+              <div class="chip-row" id="booking-times"></div>
+            </div>
+
+            <div>
+              <span class="booking-block__label">3. SEAT ZONE PREFERENCE</span>
+              <div class="zone-grid" id="booking-zones"></div>
+            </div>
+
+            <div class="booking-fields-grid">
+              <div>
+                <label class="booking-block__label" for="guests-dec">4. GUESTS</label>
+                <div class="guests-stepper">
+                  <button type="button" class="guests-stepper__btn" id="guests-dec" aria-label="Decrease guests">−</button>
+                  <span class="guests-stepper__val" id="guests-val">2</span>
+                  <button type="button" class="guests-stepper__btn" id="guests-inc" aria-label="Increase guests">+</button>
+                </div>
+              </div>
+              <div>
+                <label class="booking-block__label" for="booking-name">YOUR NAME</label>
+                <input class="booking-input" id="booking-name" name="name" type="text" placeholder="Full name" autocomplete="name" required />
+                <span class="booking-error" id="error-name" role="alert"></span>
+              </div>
+              <div>
+                <label class="booking-block__label" for="booking-phone">MOBILE NUMBER</label>
+                <input class="booking-input" id="booking-phone" name="phone" type="tel" placeholder="+91 98200 11223" autocomplete="tel" required />
+                <span class="booking-error" id="error-phone" role="alert"></span>
+              </div>
+            </div>
+
+            <div>
+              <label class="booking-block__label" for="booking-requests">SPECIAL REQUESTS (OPTIONAL)</label>
+              <input class="booking-input" id="booking-requests" name="requests" type="text" maxlength="160" placeholder="Allergies, celebration table, high chair..." />
+            </div>
+
+            <div class="booking-actions">
+              <button type="submit" class="pill-btn pill-btn--crimson" id="booking-submit-btn">REQUEST MY TABLE →</button>
+              <button type="button" class="pill-btn pill-btn--outline-dark" data-open-venue>BOOK IN 3D VIEW</button>
+            </div>
+
+            <div class="booking-confirm-msg" id="booking-confirm-msg" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       19. GRAND FINALE FOOTER
+       =================================================================== -->
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <p class="footer-credo">FIRE. FLAVOUR. THE SEA.</p>
+      <div class="footer-wordmark" aria-hidden="true">THE WOK</div>
+      <div class="footer-grid">
+        <div>
+          <p class="footer-col__label">LOCATION</p>
+          <p class="footer-col__text" id="footer-address"></p>
+          <div style="margin-top: 18px;">
+            <a href="#booking" class="pill-btn pill-btn--yellow">BOOK A TABLE →</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col__label">OPENING HOURS</p>
+          <div class="footer-hours" id="footer-hours"></div>
+        </div>
+        <div>
+          <p class="footer-col__label">CONTACT &amp; DIRECTIONS</p>
+          <div class="footer-links" id="footer-contact"></div>
+        </div>
+        <div>
+          <p class="footer-col__label">MENU &amp; POLICIES</p>
+          <div class="footer-links">
+            <a href="#cocktails">Coastal Cocktails</a>
+            <a href="#menu-book">The Menu Book</a>
+            <a href="#table-builder">Pre-Order Table</a>
+            <a href="#bar-nights">Bar Nights</a>
+            <button type="button" class="footer-policy-btn" id="footer-policy-toggle" aria-expanded="false" aria-controls="footer-policy-box">Privacy &amp; Booking Terms</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-policy-box" id="footer-policy-box" hidden>
+        <p>
+          <strong>Privacy &amp; Demo Disclosure:</strong> Only your selected table pre-order dish IDs and quantities are saved locally in your browser (`thewok_table_order_v1`). Personal name, phone number, and special requests are never stored in browser localStorage. Venue address, contact lines, and sample seasonal promotions displayed here require owner verification prior to commercial launch.
+        </p>
+      </div>
+
+      <div class="footer-closing">GOOD FOOD. GREAT COMPANY. UNFORGETTABLE NIGHTS.</div>
+      <div class="footer-bottom">
+        <span>© 2026 The Wok – Chinese Kitchen by the Sea.</span>
+        <span>All prices in ₹ INR · Freshly fired to order.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FIXED BOTTOM MARQUEE TICKER (WITH PAUSE CONTROL & SAFE-AREA)
+       ===================================================================== -->
+  <aside class="bottom-ticker" aria-label="Restaurant announcements">
+    <div class="bottom-ticker__track" id="bottom-ticker-track"></div>
+    <button type="button" class="bottom-ticker__pause" id="ticker-pause-btn" aria-pressed="false" aria-label="Pause announcement ticker">❚❚</button>
+  </aside>
+
+  <!-- =====================================================================
+       17. 3D VENUE ZONE EXPLORER MODAL (ILLUSTRATIVE FLOORPLAN + 2D FALLBACK)
+       ===================================================================== -->
+  <div class="venue-modal" id="venue-modal" role="dialog" aria-modal="true" aria-labelledby="venue-modal-title" aria-hidden="true">
+    <div class="venue-modal__card">
+      <div class="venue-modal__head">
+        <div>
+          <span class="eyebrow" style="color: var(--crimson); margin-bottom: 4px;">ILLUSTRATIVE LAYOUT · ZONE PREFERENCE ONLY</span>
+          <h2 class="venue-modal__title" id="venue-modal-title">EXPLORE THE VENUE IN 3D</h2>
+          <p class="venue-modal__note">Illustrative seating zones only — does not represent live table inventory.</p>
+        </div>
+        <button type="button" class="venue-modal__close" id="venue-modal-close" aria-label="Close venue selector">✕</button>
+      </div>
+      <div class="venue-map">
+        <div class="venue-iso-deck" id="venue-iso-deck"></div>
+        <div class="venue-map__grid" id="venue-map-grid"></div>
+      </div>
+      <div class="venue-modal__foot">
+        <button type="button" class="pill-btn pill-btn--crimson" id="venue-confirm-btn">CONTINUE WITH SUNSET DECK →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ES Module entry point -->
+  <script type="module" src="js/main.js"></script>
+  <noscript>
+    <div style="padding: 20px; text-align: center; background: #F3E6CF; color: #1A1412;">
+      Enable JavaScript for the interactive rotating table and 3D menu book. Use a local static HTTP server (<code>python -m http.server 8000</code>).
+    </div>
+  </noscript>
+</body>
+</html>

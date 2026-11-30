@@ -1,0 +1,26 @@
+# Dependencies & environment secrets
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+
+# Build & temporary artifacts
+dist/
+build/
+out/
+.cache/
+*.log
+*.tmp
+*.bak
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Excluded third-party case-study reference directory (no open-source license)
+restaurant-premium/

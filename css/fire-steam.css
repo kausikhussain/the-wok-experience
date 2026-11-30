@@ -1,0 +1,307 @@
+/* ==========================================================================
+   SECTION 6.8 — FIRE & STEAM SPLIT WIPE (css/fire-steam.css)
+   ========================================================================== */
+
+.fire-steam-section {
+  position: relative;
+  padding: clamp(56px, 7vw, 92px) 0;
+  background: var(--white);
+  overflow: hidden;
+}
+
+/* Giant outlined marquee ribbons behind frame */
+.fs-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.fs-marquee--top {
+  margin-bottom: -36px;
+}
+
+.fs-marquee--bottom {
+  margin-top: -36px;
+}
+
+.fs-marquee__track {
+  display: inline-flex;
+  width: max-content;
+  will-change: transform;
+  animation: fsMarquee 28s linear infinite;
+}
+
+.fs-marquee--bottom .fs-marquee__track {
+  animation-direction: reverse;
+}
+
+.fs-marquee__text {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 8.8vw, 8.4rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(179, 18, 60, 0.38);
+  padding-right: 32px;
+}
+
+@keyframes fsMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Split wipe frame */
+.fs-frame-wrap {
+  position: relative;
+  z-index: 3;
+}
+
+.fs-frame {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  height: clamp(450px, 66vh, 610px);
+  background: #1A0E0A;
+  box-shadow: var(--shadow-card);
+  color: var(--white);
+  --wipe: 50%;
+  touch-action: pan-y;
+}
+
+.fs-pane {
+  position: absolute;
+  inset: 0;
+}
+
+.fs-pane--fire {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--wipe)) 0 0);
+}
+
+.fs-pane--steam {
+  z-index: 1;
+}
+
+.fs-pane__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fs-pane__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(16, 8, 6, 0.42) 0%, rgba(16, 8, 6, 0.25) 55%, rgba(16, 8, 6, 0.65) 100%);
+}
+
+/* Station labels bottom-left & bottom-right */
+.fs-station {
+  position: absolute;
+  bottom: 24px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fs-station--fire {
+  left: 28px;
+}
+
+.fs-station--steam {
+  right: 28px;
+  text-align: right;
+}
+
+.fs-station__num {
+  display: block;
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--yellow);
+  letter-spacing: 0.14em;
+}
+
+.fs-station__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.4rem, 4.4vw, 4rem);
+  line-height: 0.88;
+  color: var(--white);
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.fs-station__sub {
+  display: block;
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.86);
+  margin-top: 4px;
+}
+
+/* Center CTA positioned cleanly above center wipe handle */
+.fs-center-cta {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding: clamp(44px, 7vh, 76px) 24px 24px;
+  pointer-events: none;
+}
+
+.fs-center-cta__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  line-height: 0.94;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  margin-bottom: 8px;
+}
+
+.fs-center-cta__title span {
+  display: block;
+  color: var(--yellow);
+}
+
+.fs-center-cta__sub {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 18px;
+}
+
+.fs-center-cta .pill-btn {
+  pointer-events: auto;
+}
+
+/* Top-right glass card */
+.fs-glass-card {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 5;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: rgba(24, 14, 10, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  text-align: right;
+}
+
+.fs-glass-card__eyebrow {
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--yellow);
+  margin-bottom: 3px;
+}
+
+.fs-glass-card__title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+/* Vertical wipe handle */
+.fs-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--wipe);
+  width: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 6;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.fs-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.92rem;
+  pointer-events: auto;
+  cursor: ew-resize;
+}
+
+@media (max-width: 820px) {
+  .fs-frame {
+    aspect-ratio: 4 / 5;
+    height: auto;
+    min-height: 470px;
+    border-radius: 26px;
+  }
+
+  .fs-glass-card {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 8px 10px;
+    padding: 10px 14px;
+  }
+
+  .fs-glass-card__title {
+    margin-bottom: 0;
+    font-size: 0.82rem;
+  }
+
+  .fs-glass-card .pill-btn {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    padding: 6px 12px !important;
+    min-height: 36px !important;
+  }
+
+  .fs-center-cta {
+    padding: 104px 16px 24px;
+  }
+
+  .fs-handle {
+    top: 72%;
+  }
+
+  .fs-station--fire {
+    left: 14px;
+    bottom: 14px;
+  }
+
+  .fs-station--steam {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .fs-station__title {
+    font-size: 2.15rem;
+  }
+
+  .fs-station__sub {
+    font-size: 0.54rem;
+    letter-spacing: 0.09em;
+  }
+}

@@ -1,0 +1,179 @@
+/* ==========================================================================
+   SECTION 6.4 — DINING AT THE WOK (EXPANDING PHOTO STRIPS) (css/dining.css)
+   ========================================================================== */
+
+.dining-section {
+  background: var(--white);
+  padding: clamp(54px, 7vw, 96px) 0;
+}
+
+.dining-header {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto clamp(28px, 4vw, 46px);
+}
+
+.dining-header__eyebrow {
+  color: var(--crimson);
+  margin-bottom: 8px;
+}
+
+.dining-header__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.2vw, 4.7rem);
+  line-height: 0.94;
+  color: var(--crimson);
+  margin-bottom: 12px;
+}
+
+.dining-header__sub {
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+}
+
+.dining-strips {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  height: 520px;
+}
+
+.dining-strip {
+  position: relative;
+  flex: 0.7 1 0;
+  min-width: 58px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #1C110E;
+  color: var(--white);
+  cursor: pointer;
+  transition: flex-grow 0.52s var(--ease-out);
+  text-align: left;
+}
+
+.dining-strip.is-open {
+  flex: 5.2 1 0;
+}
+
+.dining-strip__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-out), filter 0.35s ease;
+  filter: brightness(0.76);
+}
+
+.dining-strip.is-open .dining-strip__img {
+  filter: brightness(0.92);
+  transform: scale(1.03);
+}
+
+.dining-strip__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 8, 6, 0.1) 42%, rgba(16, 8, 6, 0.86) 100%);
+}
+
+/* Vertical label when collapsed */
+.dining-strip__vertical {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.92);
+  transition: opacity 0.22s ease;
+}
+
+.dining-strip.is-open .dining-strip__vertical {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Open content block */
+.dining-strip__open-copy {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 26px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease 0.1s, transform 0.35s var(--ease-out) 0.1s;
+  pointer-events: none;
+}
+
+.dining-strip.is-open .dining-strip__open-copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dining-strip__kicker {
+  font-family: var(--font-expanded);
+  font-stretch: 125%;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--yellow);
+  margin-bottom: 4px;
+}
+
+.dining-strip__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  line-height: 1;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.dining-strip__desc {
+  max-width: 36ch;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ---- Mobile Vertical Stack (Tap beats scroll!) ---- */
+@media (max-width: 860px) {
+  .dining-strips {
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+  }
+
+  .dining-strip {
+    flex: none;
+    width: 100%;
+    height: 76px;
+    border-radius: 20px;
+    transition: height 0.42s var(--ease-out);
+  }
+
+  .dining-strip.is-open {
+    flex: none;
+    height: 260px;
+  }
+
+  .dining-strip__vertical {
+    writing-mode: horizontal-tb;
+    transform: translateY(-50%);
+    top: 50%;
+    left: 20px;
+    bottom: auto;
+    font-size: 0.78rem;
+  }
+
+  .dining-strip__open-copy {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+  }
+}
