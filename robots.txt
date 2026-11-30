@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kausikhussain.github.io/the-wok-experience/sitemap.xml
+Sitemap: https://the-wok-experience.vercel.app/sitemap.xml

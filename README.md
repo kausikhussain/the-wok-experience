@@ -1,11 +1,11 @@
 # The Wok – Chinese Kitchen by the Sea
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-B3123C?style=for-the-badge)](https://kausikhussain.github.io/the-wok-experience/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-B3123C?style=for-the-badge)](https://the-wok-experience.vercel.app/)
 
 **FIRE. FLAVOUR. THE SEA.**  
 A zero-framework, zero-build-step interactive restaurant website built with semantic HTML5, modern CSS3, and modular vanilla JavaScript ES modules.
 
-**Live demo:** [https://kausikhussain.github.io/the-wok-experience/](https://kausikhussain.github.io/the-wok-experience/)
+**Live demo (Vercel):** [https://the-wok-experience.vercel.app/](https://the-wok-experience.vercel.app/)
 
 ---
 
@@ -24,10 +24,13 @@ Then open **http://localhost:8000** in your browser.
 
 ## Deployment
 
-### GitHub Pages (Automated via GitHub Actions)
-Pushes to `main` (or manual runs of `.github/workflows/deploy.yml`) deploy directly to **https://kausikhussain.github.io/the-wok-experience/** using `actions/configure-pages`, `actions/upload-pages-artifact` (root path `.`), and `actions/deploy-pages`. `.nojekyll` is present at the root so static files pass through untouched.
+### Vercel (Primary — Connected to Git `main`)
+Linked to Vercel project `the-wok-experience` with zero build step and [vercel.json](vercel.json) (`cleanUrls`, security headers, and revalidating cache TTLs for non-fingerprinted assets). Every push to `main` deploys automatically to **https://the-wok-experience.vercel.app/**.
 
-### Cloudflare Pages (Optional Second Host)
+### GitHub Pages (Automated Workflow Ready)
+Pushes to `main` (or manual runs of `.github/workflows/deploy.yml`) deploy directly using `actions/configure-pages`, `actions/upload-pages-artifact` (root path `.`), and `actions/deploy-pages`. `.nojekyll` is present at the root so static files pass through untouched.
+
+### Cloudflare Pages (Optional Host)
 `_headers` is pre-configured with security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`) and revalidating cache TTLs suitable for non-fingerprinted static assets:
 - **Cloudflare Dashboard → Workers & Pages → Create → Connect to Git**
 - Select `kausikhussain/the-wok-experience`
