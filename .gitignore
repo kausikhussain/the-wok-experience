@@ -5,11 +5,15 @@ node_modules/
 *.pem
 *.key
 
-# Build & temporary artifacts
+# Build, deploy & test artifacts
 dist/
 build/
 out/
+.vercel/
 .cache/
+coverage/
+playwright-report/
+test-results/
 *.log
 *.tmp
 *.bak
